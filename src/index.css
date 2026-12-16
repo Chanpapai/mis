@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{background:#12102A;background-image:linear-gradient(160deg,#12102A 0%,#1A1440 55%,#241552 100%);background-attachment:fixed;min-height:100vh;color:#E4E0FA;font-family:system-ui,-apple-system,'Noto Sans Thai',sans-serif}
+input{background:#15122E;color:#E4E0FA}
+input::placeholder{color:#8F89C2}
+#yt-wrap iframe{width:100%;height:100%;display:block}
+.card{@apply bg-card rounded-3xl shadow-soft p-4 border border-primary/15}
+.btn{@apply rounded-full bg-primary text-white px-5 py-2 font-semibold transition active:scale-95 disabled:opacity-40}
+.btn2{@apply rounded-full bg-secondary/60 text-ink px-4 py-2 font-medium transition active:scale-95 disabled:opacity-40}
