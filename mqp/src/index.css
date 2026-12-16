@@ -1,5 +1,0 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-body{background:#F3F8FC;color:#315B78;font-family:system-ui,-apple-system,'Noto Sans Thai',sans-serif}
-.card{@apply bg-white rounded-3xl shadow-soft p-4}
-.btn{@apply rounded-full bg-primary text-white px-5 py-2 font-semibold transition active:scale-95 disabled:opacity-40}
-.btn2{@apply rounded-full bg-secondary/50 text-dark px-4 py-2 font-medium transition active:scale-95}
