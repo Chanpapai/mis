@@ -157,7 +157,7 @@ export function AddPanel({ token, load, className = '', focus = false }: { token
   const add = async (v: any) => { if (busy) return; setBusy(true);
     const r = await rpc('add_song', { p_room: ROOM, p_session: SESSION, p_video_id: v.video_id, p_title: v.title, p_artist: v.artist, p_duration: v.duration_seconds, p_token: token ?? null });
     if (r.error) { setMsg(r.message); if (r.error === 'COOLDOWN') { const e = Date.now() + r.seconds * 1000; setCdEnd(e); localStorage.setItem('mqp_cd', String(e)); } }
-    else { setMsg('เพิ่มเพลงแล้ว 🎶'); setRes([]); setQ(''); if (!token) { const e = Date.now() + 300000; setCdEnd(e); localStorage.setItem('mqp_cd', String(e)); } load(); }
+    else { setMsg('เพิ่มเพลงแล้ว 🎶'); setRes([]); setQ(''); if (!token) { const e = Date.now() + 120000; setCdEnd(e); localStorage.setItem('mqp_cd', String(e)); } load(); }
     setBusy(false); };
   return <div className={`card flex flex-col min-h-0 ${className}`}><div className="font-bold mb-2">เพิ่มเพลง</div>
     <div className="flex gap-2"><input autoFocus={focus} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && go()} placeholder={token ? 'ชื่อเพลง ศิลปิน หรือวางลิงก์ YouTube' : 'วางลิงก์ YouTube ของเพลง'}
